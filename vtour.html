@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tur Virtual Rumah Adat Pinrang</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Pannellum -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+  <style>
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.98);
+        filter: blur(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes pageLeave {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-35px) scale(0.98);
+        filter: blur(3px);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Poppins, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f7f1e8;
+      color: #27272a;
+    }
+
+    .page-transition {
+      animation: pageEnter 650ms ease both;
+    }
+
+    .page-transition.is-leaving {
+      animation: pageLeave 450ms ease both;
+    }
+
+    .page-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0);
+      pointer-events: none;
+      transition: background 450ms ease;
+      z-index: 9999;
+    }
+
+    .page-overlay.is-active {
+      background: rgba(24, 24, 27, 0.08);
+    }
+
+    .pressable {
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pressable:active {
+      transform: scale(0.97);
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    .vtour-header {
+      animation: fadeSlideUp 650ms ease both;
+    }
+
+    .vtour-content {
+      animation: fadeSlideUp 850ms ease both;
+      animation-delay: 120ms;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 300px;
+      height: 100vh;
+      padding: 110px 24px 24px;
+      background: #f7f1e8;
+      border-right: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 20px 0 50px rgba(120, 53, 15, 0.12);
+      transform: translateX(-100%);
+      transition: transform 350ms ease;
+      z-index: 48;
+      overflow-y: auto;
+    }
+
+    .side-menu.open {
+      transform: translateX(0);
+    }
+
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0);
+      pointer-events: none;
+      transition: background 350ms ease;
+      z-index: 40;
+    }
+
+    .menu-backdrop.open {
+      background: rgba(24, 24, 27, 0.22);
+      pointer-events: auto;
+    }
+
+    .menu-link {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      color: #3f3f46;
+      transition: background 250ms ease, color 250ms ease, transform 250ms ease;
+      text-decoration: none;
+    }
+
+    .menu-link:hover {
+      background: #fef3c7;
+      color: #92400e;
+      transform: translateX(4px);
+    }
+
+    .tour-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #f59e0b;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #92400e;
+      margin-bottom: 20px;
+    }
+
+    .tour-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 30px;
+      box-shadow: 0 24px 60px rgba(120, 53, 15, 0.16);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .tour-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 0 16px;
+    }
+
+    .toolbar-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #78350f;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .minimap-btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 14px;
+      background: #b45309;
+      color: #ffffff;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 25px rgba(120, 53, 15, 0.22);
+      transition: transform 250ms ease, background 250ms ease, box-shadow 250ms ease;
+    }
+
+    .minimap-btn:hover {
+      background: #92400e;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(120, 53, 15, 0.28);
+    }
+
+    #panorama {
+      width: 100%;
+      height: 68vh;
+      min-height: 430px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #111827;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 18px 45px rgba(120, 53, 15, 0.18);
+      position: relative;
+    }
+
+    .scenes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .scenes button {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: #fff7ed;
+      color: #78350f;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 220ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .scenes button:hover {
+      background: #b45309;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(120, 53, 15, 0.20);
+    }
+
+    .minimap-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .minimap-modal.active {
+      display: flex;
+    }
+
+    .minimap-img {
+      max-width: min(92vw, 900px);
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 4px solid rgba(245, 158, 11, 0.7);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      animation: fadeSlideUp 350ms ease both;
+    }
+
+    .coord-hint {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.82);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+      pointer-events: none;
+    }
+
+    .pnlm-container {
+      background: #111827 !important;
+    }
+
+    .pnlm-title-box {
+      background: rgba(120, 53, 15, 0.88) !important;
+      color: #ffffff !important;
+      border-radius: 0 0 14px 0 !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.02em;
+    }
+
+    .pnlm-load-box {
+      background: rgba(120, 53, 15, 0.92) !important;
+      border-radius: 18px !important;
+      color: #ffffff !important;
+    }
+
+    .pnlm-hotspot-base {
+      filter: drop-shadow(0 8px 12px rgba(120, 53, 15, 0.35));
+    }
+
+    .pnlm-tooltip span {
+      background: rgba(120, 53, 15, 0.95) !important;
+      color: #ffffff !important;
+      border-radius: 12px !important;
+      padding: 8px 12px !important;
+      font-weight: 700 !important;
+    }
+
+    .footer-link {
+      color: #fbbf24;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 250ms ease;
+    }
+
+    .footer-link:hover {
+      color: #fcd34d;
+    }
+
+    @media (max-width: 768px) {
+      .tour-toolbar {
+        align-items: flex-start;
+      }
+
+      .toolbar-actions {
+        width: 100%;
+      }
+
+      .minimap-btn {
+        flex: 1;
+      }
+
+      #panorama {
+        height: 62vh;
+        min-height: 380px;
+        border-radius: 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .side-menu {
+        width: 260px;
+        padding: 105px 20px 24px;
+      }
+
+      .tour-card {
+        padding: 12px;
+        border-radius: 22px;
+      }
+
+      #panorama {
+        min-height: 340px;
+        border-radius: 18px;
+      }
+
+      .scenes button {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 12px;
+      }
+
+      .coord-hint {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        text-align: center;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#f7f1e8] text-zinc-800 antialiased page-transition min-h-screen">
+
+  <!-- HEADER -->
+  <header class="vtour-header sticky top-0 z-50 border-b border-amber-200/70 bg-[#f7f1e8]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+
+      <div class="flex items-center gap-4">
+        <button
+          id="menuBtn"
+          type="button"
+          class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50"
+          aria-label="Buka menu"
+        >
+          <span id="menuIcon" class="text-3xl leading-none">☰</span>
+        </button>
+
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-zinc-900">
+            Rumah Adat Pinrang
+          </h1>
+          <p class="text-xs tracking-[0.25em] text-amber-700">
+            Benteng Somba Opu
+          </p>
+        </div>
+      </div>
+
+      <img
+        src="assets/images/logo.png"
+        alt="Logo Lembaga"
+        class="h-12 w-12 object-contain shrink-0"
+      >
+    </div>
+  </header>
+
+  <!-- BACKDROP MENU -->
+  <div id="menuBackdrop" class="menu-backdrop"></div>
+
+  <!-- SIDE MENU -->
+  <aside id="mobileMenu" class="side-menu">
+    <nav class="flex flex-col gap-3 text-sm font-semibold text-zinc-700">
+      <a href="index.html" class="menu-link">Beranda</a>
+      <a href="vtour.html" class="menu-link">Tur Virtual</a>
+      <a href="article.html" class="menu-link">Artikel Matematika</a>
+      <a href="projectivegeometri.html" class="menu-link">Projective Geometry</a>
+      <a href="3dmodel.html" class="menu-link">3D Desain</a>
+      <a href="video.html" class="menu-link">Video Drone</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="vtour-content max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <section class="max-w-4xl mx-auto text-center mb-8">
+      <p class="tour-badge">
+        TUR VIRTUAL 360°
+      </p>
+
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-amber-900 leading-tight mb-5">
+        Tur Virtual Rumah Adat Pinrang
+      </h2>
+
+      <p class="max-w-3xl mx-auto text-zinc-600 leading-7 sm:leading-8 text-justify">
+        Tur virtual ini menampilkan Rumah Adat Pinrang secara interaktif melalui panorama 360 derajat. Pengunjung dapat berpindah dari satu titik pandang ke titik lainnya untuk mengamati bentuk rumah panggung, susunan ruang, struktur bangunan, serta unsur budaya yang tampak pada arsitektur tradisional Pinrang di kawasan Benteng Somba Opu.
+      </p>
+    </section>
+
+    <section class="tour-card max-w-6xl mx-auto">
+      <div class="tour-toolbar">
+        <div>
+          <p class="toolbar-title">Panel Tur Virtual</p>
+        </div>
+
+        <div class="toolbar-actions">
+          <button class="minimap-btn pressable" onclick="showMinimap()" type="button">
+            Tampilkan Minimap
+          </button>
+
+          <button id="toggleDragBtn" class="minimap-btn pressable" type="button">
+            Nonaktifkan Drag
+          </button>
+        </div>
+      </div>
+
+      <div id="panorama"></div>
+
+      <div class="scenes">
+        <button onclick="viewer.loadScene('s0')" type="button">0</button>
+        <button onclick="viewer.loadScene('s1')" type="button">1</button>
+        <button onclick="viewer.loadScene('s2')" type="button">2</button>
+        <button onclick="viewer.loadScene('s3')" type="button">3</button>
+        <button onclick="viewer.loadScene('s4')" type="button">4</button>
+        <button onclick="viewer.loadScene('s5')" type="button">5</button>
+        <button onclick="viewer.loadScene('s6')" type="button">6</button>
+        <button onclick="viewer.loadScene('s7')" type="button">7</button>
+        <button onclick="viewer.loadScene('s8')" type="button">8</button>
+        <button onclick="viewer.loadScene('s9')" type="button">9</button>
+        <button onclick="viewer.loadScene('s10')" type="button">10</button>
+        <button onclick="viewer.loadScene('s11')" type="button">11</button>
+        <button onclick="viewer.loadScene('s12')" type="button">12</button>
+        <button onclick="viewer.loadScene('s13')" type="button">13</button>
+        <button onclick="viewer.loadScene('s14')" type="button">14</button>
+      </div>
+    </section>
+
+    <div class="max-w-5xl mx-auto mt-8 flex justify-center">
+      <a href="index.html"
+         class="pressable inline-flex items-center justify-center rounded-xl bg-amber-700 px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-xl shadow-amber-900/20 transition duration-300 hover:bg-amber-800 hover:-translate-y-0.5">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+
+  </main>
+
+  <!-- MODAL MINIMAP -->
+  <div id="minimapModal" class="minimap-modal" onclick="hideMinimap()">
+    <img
+      src="assets/images/minimap_balla_lompoa.jpg"
+      alt="Minimap Tur Virtual Rumah Adat Pinrang"
+      class="minimap-img"
+    >
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 bg-zinc-900 text-zinc-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm">
+      <p>© 2025 · Tur Virtual Rumah Adat Pinrang</p>
+
+      <p>
+        <a
+          href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/"
+          target="_blank"
+          class="footer-link"
+        >
+          Benteng Somba Opu
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <div id="pageOverlay" class="page-overlay"></div>
+
+  <script>
+    // =========================
+    // KONFIGURASI PANNELLUM
+    // Disesuaikan menjadi 15 panorama:
+    // s0 sampai s14
+    // assets/360_images/01.jpg sampai assets/360_images/15.jpg
+    // =========================
+    var viewer = pannellum.viewer('panorama', {
+      "default": {
+        "firstScene": "s0",
+        "autoLoad": true,
+        "showControls": true
+      },
+
+      "scenes": {
+        "s0": {
+          "title": "Panorama Awal",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/01.jpg",
+          "hotSpots": [
+            {
+              "pitch": 0,
+              "yaw": 0,
+              "type": "scene",
+              "sceneId": "s1",
+              "text": "Ke Spot 1"
+            }
+          ]
+        },
+
+        "s1": {
+          "title": "Panorama 1",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/02.jpg",
+          "hotSpots": [
+            {
+              "pitch": -11.41,
+              "yaw": -2.67,
+              "type": "scene",
+              "sceneId": "s2",
+              "text": "Ke Spot 2"
+            },
+            {
+              "pitch": 0,
+              "yaw": 180,
+              "type": "scene",
+              "sceneId": "s0",
+              "text": "Kembali ke Spot 0"
+            }
+          ]
+        },
+
+        "s2": {
+          "title": "Panorama 2",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/03.jpg",
+          "hotSpots": [
+            {
+              "pitch": 14.96,
+              "yaw": -1.28,
+              "type": "scene",
+              "sceneId": "s3",
+              "text": "Ke Spot 3"
+            },
+            {
+              "pitch": -10,
+              "yaw": 180,
+              "type": "scene",
+              "sceneId": "s1",
+              "text": "Kembali ke Spot 1"
+            }
+          ]
+        },
+
+        "s3": {
+          "title": "Panorama 3",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/04.jpg",
+          "hotSpots": [
+            {
+              "pitch": -20.74,
+              "yaw": -0.35,
+              "type": "scene",
+              "sceneId": "s4",
+              "text": "Ke Spot 4"
+            },
+            {
+              "pitch": -8,
+              "yaw": 180,
+              "type": "scene",
+              "sceneId": "s2",
+              "text": "Kembali ke Spot 2"
+            }
+          ]
+        },
+
+        "s4": {
+          "title": "Panorama 4",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/05.jpg",
+          "hotSpots": [
+            {
+              "pitch": -12.90,
+              "yaw": 85.10,
+              "type": "scene",
+              "sceneId": "s5",
+              "text": "Ke Spot 5"
+            },
+            {
+              "pitch": -8,
+              "yaw": -95,
+              "type": "scene",
+              "sceneId": "s3",
+              "text": "Kembali ke Spot 3"
+            }
+          ]
+        },
+
+        "s5": {
+          "title": "Panorama 5",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/06.jpg",
+          "hotSpots": [
+            {
+              "pitch": -23.60,
+              "yaw": 43.08,
+              "type": "scene",
+              "sceneId": "s6",
+              "text": "Ke Spot 6"
+            },
+            {
+              "pitch": -10,
+              "yaw": -135,
+              "type": "scene",
+              "sceneId": "s4",
+              "text": "Kembali ke Spot 4"
+            }
+          ]
+        },
+
+        "s6": {
+          "title": "Panorama 6",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/07.jpg",
+          "hotSpots": [
+            {
+              "pitch": -20.74,
+              "yaw": 50.66,
+              "type": "scene",
+              "sceneId": "s7",
+              "text": "Ke Spot 7"
+            },
+            {
+              "pitch": -10,
+              "yaw": -130,
+              "type": "scene",
+              "sceneId": "s5",
+              "text": "Kembali ke Spot 5"
+            }
+          ]
+        },
+
+        "s7": {
+          "title": "Panorama 7",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/08.jpg",
+          "hotSpots": [
+            {
+              "pitch": -28.48,
+              "yaw": -22.12,
+              "type": "scene",
+              "sceneId": "s8",
+              "text": "Ke Spot 8"
+            },
+            {
+              "pitch": -8,
+              "yaw": 155,
+              "type": "scene",
+              "sceneId": "s6",
+              "text": "Kembali ke Spot 6"
+            }
+          ]
+        },
+
+        "s8": {
+          "title": "Panorama 8",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/09.jpg",
+          "hotSpots": [
+            {
+              "pitch": -24.90,
+              "yaw": -0.67,
+              "type": "scene",
+              "sceneId": "s9",
+              "text": "Ke Spot 9"
+            },
+            {
+              "pitch": -25.80,
+              "yaw": -80.85,
+              "type": "scene",
+              "sceneId": "s10",
+              "text": "Ke Spot 10"
+            },
+            {
+              "pitch": -8,
+              "yaw": 170,
+              "type": "scene",
+              "sceneId": "s7",
+              "text": "Kembali ke Spot 7"
+            }
+          ]
+        },
+
+        "s9": {
+          "title": "Panorama 9",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/10.jpg",
+          "hotSpots": [
+            {
+              "pitch": -18.16,
+              "yaw": 154.74,
+              "type": "scene",
+              "sceneId": "s8",
+              "text": "Kembali ke Spot 8"
+            }
+          ]
+        },
+
+        "s10": {
+          "title": "Panorama 10",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/11.jpg",
+          "hotSpots": [
+            {
+              "pitch": -49.32,
+              "yaw": -6.78,
+              "type": "scene",
+              "sceneId": "s11",
+              "text": "Ke Spot 11"
+            },
+            {
+              "pitch": -44.52,
+              "yaw": 19.25,
+              "type": "scene",
+              "sceneId": "s12",
+              "text": "Ke Spot 12"
+            },
+            {
+              "pitch": -20.87,
+              "yaw": 97.64,
+              "type": "scene",
+              "sceneId": "s8",
+              "text": "Kembali ke Spot 8"
+            }
+          ]
+        },
+
+        "s11": {
+          "title": "Panorama 11",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/12.jpg",
+          "hotSpots": [
+            {
+              "pitch": -54.14,
+              "yaw": -159.91,
+              "type": "scene",
+              "sceneId": "s12",
+              "text": "Ke Spot 12"
+            },
+            {
+              "pitch": -8,
+              "yaw": 20,
+              "type": "scene",
+              "sceneId": "s10",
+              "text": "Kembali ke Spot 10"
+            }
+          ]
+        },
+
+        "s12": {
+          "title": "Panorama 12",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/13.jpg",
+          "hotSpots": [
+            {
+              "pitch": -54.27,
+              "yaw": -7.70,
+              "type": "scene",
+              "sceneId": "s13",
+              "text": "Ke Spot 13"
+            },
+            {
+              "pitch": -8,
+              "yaw": 170,
+              "type": "scene",
+              "sceneId": "s10",
+              "text": "Kembali ke Spot 10"
+            }
+          ]
+        },
+
+        "s13": {
+          "title": "Panorama 13",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/14.jpg",
+          "hotSpots": [
+            {
+              "pitch": -20.55,
+              "yaw": 1.63,
+              "type": "scene",
+              "sceneId": "s14",
+              "text": "Ke Spot 14"
+            },
+            {
+              "pitch": -8,
+              "yaw": 180,
+              "type": "scene",
+              "sceneId": "s12",
+              "text": "Kembali ke Spot 12"
+            }
+          ]
+        },
+
+        "s14": {
+          "title": "Panorama 14",
+          "type": "equirectangular",
+          "panorama": "assets/360_images/15.jpg",
+          "hotSpots": [
+            {
+              "pitch": -17.02,
+              "yaw": -23.70,
+              "type": "scene",
+              "sceneId": "s13",
+              "text": "Kembali ke Spot 13"
+            },
+            {
+              "pitch": -6.04,
+              "yaw": 46.45,
+              "type": "scene",
+              "sceneId": "s0",
+              "text": "Kembali ke Spot 0"
+            }
+          ]
+        }
+      }
+    });
+
+    // =========================
+    // MINIMAP
+    // =========================
+    function showMinimap() {
+      document.getElementById('minimapModal').classList.add('active');
+    }
+
+    function hideMinimap() {
+      document.getElementById('minimapModal').classList.remove('active');
+    }
+
+    // =========================
+    // MODE KOORDINAT PITCH/YAW
+    // =========================
+    const panoramaEl = document.getElementById('panorama');
+
+    const coordDiv = document.createElement('div');
+    coordDiv.className = 'coord-hint';
+    coordDiv.textContent = 'Klik panorama untuk koordinat';
+
+    if (panoramaEl) {
+      panoramaEl.appendChild(coordDiv);
+    } else {
+      document.body.appendChild(coordDiv);
+    }
+
+    const toggleBtn = document.getElementById('toggleDragBtn');
+
+    const viewerContainer = typeof viewer.getContainer === 'function'
+      ? viewer.getContainer()
+      : panoramicFallback();
+
+    let dragEnabled = true;
+
+    function panoramicFallback() {
+      return panoramaEl.querySelector('.pnlm-container') || panoramaEl;
+    }
+
+    function setCoordHint(message) {
+      coordDiv.textContent = message;
+    }
+
+    function showCoords(event) {
+      const coords = viewer.mouseEventToCoords(event);
+
+      if (coords && Number.isFinite(coords.yaw) && Number.isFinite(coords.pitch)) {
+        coordDiv.textContent = `Yaw: ${coords.yaw.toFixed(2)}, Pitch: ${coords.pitch.toFixed(2)}`;
+      } else {
+        const fallbackYaw = typeof viewer.getYaw === 'function' ? viewer.getYaw() : NaN;
+        const fallbackPitch = typeof viewer.getPitch === 'function' ? viewer.getPitch() : NaN;
+
+        if (Number.isFinite(fallbackYaw) && Number.isFinite(fallbackPitch)) {
+          coordDiv.textContent = `Yaw: ${fallbackYaw.toFixed(2)}, Pitch: ${fallbackPitch.toFixed(2)}`;
+        } else {
+          setCoordHint('Tidak dapat membaca koordinat');
+        }
+      }
+    }
+
+    function handlePointer(event) {
+      if (!dragEnabled) {
+        showCoords(event);
+        event.stopPropagation();
+        event.preventDefault();
+      }
+    }
+
+    function handleScroll(event) {
+      if (!dragEnabled) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+    }
+
+    const wheelListenerOptions = {
+      capture: true,
+      passive: false
+    };
+
+    function disableDrag() {
+      dragEnabled = false;
+
+      panoramaEl.style.cursor = 'pointer';
+      viewerContainer.style.cursor = 'pointer';
+
+      viewerContainer.addEventListener('mousedown', handlePointer, true);
+      viewerContainer.addEventListener('touchstart', handlePointer, true);
+      viewerContainer.addEventListener('click', handlePointer, true);
+      viewerContainer.addEventListener('touchend', handlePointer, true);
+      viewerContainer.addEventListener('wheel', handleScroll, wheelListenerOptions);
+
+      toggleBtn.textContent = 'Aktifkan Drag';
+      setCoordHint('Mode koordinat aktif — klik panorama');
+    }
+
+    function enableDrag() {
+      dragEnabled = true;
+
+      panoramaEl.style.cursor = 'grab';
+      viewerContainer.style.cursor = 'grab';
+
+      viewerContainer.removeEventListener('mousedown', handlePointer, true);
+      viewerContainer.removeEventListener('touchstart', handlePointer, true);
+      viewerContainer.removeEventListener('click', handlePointer, true);
+      viewerContainer.removeEventListener('touchend', handlePointer, true);
+      viewerContainer.removeEventListener('wheel', handleScroll, wheelListenerOptions);
+
+      toggleBtn.textContent = 'Nonaktifkan Drag';
+      setCoordHint('Klik panorama untuk koordinat');
+    }
+
+    toggleBtn.onclick = function () {
+      if (dragEnabled) {
+        disableDrag();
+      } else {
+        enableDrag();
+      }
+    };
+
+    enableDrag();
+
+    // =========================
+    // MENU + PAGE TRANSITION
+    // =========================
+    document.addEventListener("DOMContentLoaded", () => {
+      const body = document.body;
+      const overlay = document.getElementById("pageOverlay");
+
+      const menuBtn = document.getElementById("menuBtn");
+      const menuIcon = document.getElementById("menuIcon");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuBackdrop = document.getElementById("menuBackdrop");
+
+      if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
+        menuBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          mobileMenu.classList.toggle("open");
+          menuBackdrop.classList.toggle("open");
+          body.classList.toggle("menu-open");
+
+          menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
+        });
+
+        menuBackdrop.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          menuBackdrop.classList.remove("open");
+          body.classList.remove("menu-open");
+          menuIcon.textContent = "☰";
+        });
+      }
+
+      const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
+
+      links.forEach(link => {
+        link.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+
+          if (!href || href.startsWith("javascript:")) return;
+
+          e.preventDefault();
+
+          body.classList.add("is-leaving");
+
+          if (overlay) {
+            overlay.classList.add("is-active");
+          }
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 420);
+        });
+      });
+
+      window.addEventListener("pageshow", () => {
+        body.classList.remove("is-leaving");
+        body.classList.remove("menu-open");
+
+        if (overlay) {
+          overlay.classList.remove("is-active");
+        }
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.hotspot-alert.is-open').forEach((node) => {
+        node.classList.remove('is-open');
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Aspek Matematika dalam Rumah Adat Pinrang</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+  <style>
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.98);
+        filter: blur(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes pageLeave {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-35px) scale(0.98);
+        filter: blur(3px);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-transition {
+      animation: pageEnter 650ms ease both;
+    }
+
+    .page-transition.is-leaving {
+      animation: pageLeave 450ms ease both;
+    }
+
+    .page-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0);
+      pointer-events: none;
+      transition: background 450ms ease;
+      z-index: 9999;
+    }
+
+    .page-overlay.is-active {
+      background: rgba(24, 24, 27, 0.08);
+    }
+
+    .pressable {
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pressable:active {
+      transform: scale(0.97);
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 300px;
+      height: 100vh;
+      padding: 110px 24px 24px;
+      background: #f7f1e8;
+      border-right: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 20px 0 50px rgba(120, 53, 15, 0.12);
+      transform: translateX(-100%);
+      transition: transform 350ms ease;
+      z-index: 48;
+      overflow-y: auto;
+    }
+
+    .side-menu.open {
+      transform: translateX(0);
+    }
+
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0);
+      pointer-events: none;
+      transition: background 350ms ease;
+      z-index: 40;
+    }
+
+    .menu-backdrop.open {
+      background: rgba(24, 24, 27, 0.22);
+      pointer-events: auto;
+    }
+
+    .menu-link {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      color: #3f3f46;
+      transition: background 250ms ease, color 250ms ease, transform 250ms ease;
+    }
+
+    .menu-link:hover {
+      background: #fef3c7;
+      color: #92400e;
+      transform: translateX(4px);
+    }
+
+    .article-header {
+      animation: fadeSlideUp 650ms ease both;
+    }
+
+    .article-content {
+      animation: fadeSlideUp 850ms ease both;
+      animation-delay: 120ms;
+    }
+
+    .article-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 30px;
+      box-shadow: 0 24px 60px rgba(120, 53, 15, 0.16);
+      padding: 34px;
+    }
+
+    .content h2 {
+      font-size: 1.75rem;
+      line-height: 2.2rem;
+      font-weight: 800;
+      color: #78350f;
+      border-bottom: 2px solid rgba(180, 83, 9, 0.35);
+      padding-bottom: 12px;
+      margin-top: 42px;
+      margin-bottom: 18px;
+    }
+
+    .content h2:first-child {
+      margin-top: 0;
+    }
+
+    .content h3 {
+      font-size: 1.2rem;
+      line-height: 1.8rem;
+      font-weight: 800;
+      color: #92400e;
+      border-left: 4px solid #b45309;
+      padding-left: 14px;
+      margin-top: 28px;
+      margin-bottom: 14px;
+    }
+
+    .content p {
+      color: #3f3f46;
+      line-height: 1.9;
+      text-align: justify;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .content ul {
+      margin: 12px 0 18px 24px;
+      color: #3f3f46;
+      line-height: 1.8;
+    }
+
+    .content li {
+      margin: 7px 0;
+    }
+
+    .content strong {
+      color: #78350f;
+    }
+
+    .concept-source {
+      margin: 8px 0 14px 0;
+      color: #78716c;
+      font-size: 0.96rem;
+      font-style: italic;
+    }
+
+    figure {
+      margin: 28px 0;
+      background: #fff7ed;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 18px 45px rgba(120, 53, 15, 0.10);
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 18px;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      transition: transform 350ms ease;
+    }
+
+    figure:hover img {
+      transform: scale(1.015);
+    }
+
+    figcaption {
+      text-align: center;
+      font-size: 0.92rem;
+      color: #78716c;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .formula-inline {
+      margin: 22px 0;
+      padding: 22px;
+      background: rgba(255, 247, 237, 0.78);
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(120, 53, 15, 0.08);
+    }
+
+    .formula-inline p {
+      margin: 10px 0;
+    }
+
+    .formula-inline .math {
+      margin: 14px 0 20px 0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      color: #1f2937;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .formula-inline ul {
+      margin-top: 8px;
+      margin-bottom: 14px;
+      padding-left: 24px;
+    }
+
+    .formula-inline li {
+      margin: 6px 0;
+    }
+
+    .reference-list li {
+      word-break: break-word;
+    }
+
+    @media (max-width: 768px) {
+      .article-card {
+        padding: 22px;
+        border-radius: 24px;
+      }
+
+      .content h2 {
+        font-size: 1.45rem;
+        line-height: 2rem;
+      }
+
+      .content h3 {
+        font-size: 1.08rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .side-menu {
+        width: 260px;
+        padding: 105px 20px 24px;
+      }
+
+      .article-card {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      figure {
+        padding: 12px;
+        border-radius: 20px;
+      }
+
+      figure img {
+        border-radius: 15px;
+      }
+
+      .formula-inline {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#f7f1e8] text-zinc-800 antialiased page-transition min-h-screen">
+
+  <header class="article-header sticky top-0 z-50 border-b border-amber-200/70 bg-[#f7f1e8]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+
+      <div class="flex items-center gap-4">
+        <button 
+          id="menuBtn"
+          type="button"
+          class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50"
+          aria-label="Buka menu"
+        >
+          <span id="menuIcon" class="text-3xl leading-none">☰</span>
+        </button>
+
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-zinc-900">
+            Rumah Adat Pinrang
+          </h1>
+          <p class="text-xs tracking-[0.25em] text-amber-700">
+            Benteng Somba Opu
+          </p>
+        </div>
+      </div>
+
+      <img 
+        src="assets/images/logo.png" 
+        alt="Logo Lembaga"
+        class="h-12 w-12 object-contain shrink-0"
+      />
+    </div>
+  </header>
+
+  <div id="menuBackdrop" class="menu-backdrop"></div>
+
+  <aside id="mobileMenu" class="side-menu">
+    <nav class="flex flex-col gap-3 text-sm font-semibold text-zinc-700">
+      <a href="index.html" class="menu-link">Beranda</a>
+      <a href="vtour.html" class="menu-link">Tur Virtual</a>
+      <a href="article.html" class="menu-link">Artikel Matematika</a>
+      <a href="projectivegeometri.html" class="menu-link">Projective Geometry</a>
+      <a href="3dmodel.html" class="menu-link">3D Desain</a>
+      <a href="video.html" class="menu-link">Video Drone</a>
+    </nav>
+  </aside>
+
+  <main class="article-content max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <section class="max-w-4xl mx-auto text-center mb-8">
+      <p class="inline-flex items-center justify-center rounded-full border border-amber-500 px-5 py-2 text-xs sm:text-sm font-semibold tracking-[0.22em] text-amber-800 mb-5">
+        ARTIKEL MATEMATIKA
+      </p>
+
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-amber-900 leading-tight mb-5">
+        Aspek Matematika dalam Rumah Adat Pinrang
+      </h2>
+
+      <p class="max-w-3xl mx-auto text-zinc-600 leading-7 sm:leading-8 text-justify">
+        Mempelajari keterkaitan antara etnomatematika dan arsitektur pada Rumah Adat Pinrang (Saoraja Sawitto) di kawasan Benteng Somba Opu.
+      </p>
+    </section>
+
+    <section class="article-card max-w-5xl mx-auto">
+      <div class="content">
+
+        <h2>1. Pendahuluan</h2>
+
+        <h3>1.A Latar Belakang</h3>
+        <p>
+          Rumah adat di Kabupaten Pinrang dikenal sebagai <strong>Saoraja Sawitto</strong>, yang merupakan peninggalan budaya masyarakat Bugis dan berkaitan erat dengan sejarah Kerajaan Sawitto. Bangunan ini memiliki nilai penting karena berfungsi sebagai simbol status sosial bangsawan serta mencerminkan identitas budaya lokal masyarakat setempat. Selain sebagai tempat tinggal, rumah adat ini juga digunakan sebagai pusat kegiatan adat dan pemerintahan tradisional pada masa lampau.
+        </p>
+        <p>
+          Secara arsitektural, Saoraja Sawitto berbentuk rumah panggung khas Bugis yang dibangun menggunakan material kayu dengan teknik konstruksi tradisional. Struktur bangunannya terdiri atas tiga bagian utama, yaitu bagian bawah, tengah, dan atas yang masing-masing memiliki fungsi tertentu. Pembagian ruang tersebut mengandung nilai filosofis serta mencerminkan konsep kearifan lokal dalam kehidupan masyarakat Bugis.
+        </p>
+        <p>
+          Pada masa kini, Saoraja Sawitto tetap dilestarikan sebagai warisan budaya yang memiliki nilai sejarah tinggi. Pemanfaatannya sebagai sumber pembelajaran berbasis budaya lokal membantu generasi muda memahami nilai-nilai tradisional yang terkandung di dalamnya. Selain itu, pengembangan inovasi digital seperti virtual tour turut mendukung upaya pelestarian dan pengenalan rumah adat ini kepada masyarakat luas.
+        </p>
+
+        <figure>
+          <img src="assets/images/01.jpg" alt="Tampak umum Rumah Adat Pinrang" />
+          <figcaption>Tampak umum Rumah Adat Pinrang (Saoraja Sawitto) sebagai warisan budaya masyarakat Bugis.</figcaption>
+        </figure>
+
+        <h2>2. Konsep Matematika dalam Struktur Rumah Adat Pinrang</h2>
+
+        <h3>2.A Konsep 1: Bangun Datar</h3>
+        <p>
+          Pada rumah adat di Kabupaten Pinrang, konsep geometri bangun datar tampak jelas pada beberapa bagian bangunan, seperti bentuk segitiga pada atap yang memberikan kesan kokoh dan stabil sekaligus memperindah tampilan rumah, bentuk persegi dan persegi panjang pada hiasan dinding, serta bentuk ketupat pada bagian ornamen atap. Keberadaan berbagai bentuk geometri tersebut menunjukkan bahwa rumah adat Pinrang tidak hanya memiliki nilai budaya, tetapi juga mengandung konsep matematika sederhana yang dapat dimanfaatkan sebagai sumber pembelajaran kontekstual.
+        </p>
+
+        <h3>Persegi Panjang</h3>
+        <p class="concept-source"><strong>Ditemukan pada:</strong> hiasan dinding dan elemen bidang memanjang pada rumah adat Pinrang.</p>
+
+        <figure>
+          <img src="assets/images/02.jpg" alt="Konsep persegi panjang pada Rumah Adat Pinrang" />
+          <figcaption>Visualisasi hiasan dinding Rumah Adat Pinrang yang menerapkan konsep geometri persegi panjang.</figcaption>
+        </figure>
+
+        <div class="formula-inline">
+          <p><strong>Contoh Perhitungan Luas Hiasan Dinding (Persegi Panjang)</strong></p>
+          <p>Rumus luas persegi panjang:</p>
+          <p class="math">$$L = p \times l$$</p>
+          <ul>
+            <li><strong>L</strong> = luas</li>
+            <li><strong>p</strong> = panjang</li>
+            <li><strong>l</strong> = lebar</li>
+          </ul>
+          <p>
+            Misalnya, jika panjang hiasan dinding 120 cm dan lebarnya 25 cm, maka:
+          </p>
+          <p class="math">$$L = 120 \times 25 = 3000 \text{ cm}^2$$</p>
+        </div>
+
+        <h3>Segitiga</h3>
+        <p class="concept-source"><strong>Ditemukan pada:</strong> bagian atap rumah adat Pinrang.</p>
+
+        <figure>
+          <img src="assets/images/03.jpg" alt="Konsep segitiga pada atap Rumah Adat Pinrang" />
+          <figcaption>Visualisasi atap Rumah Adat Pinrang yang menerapkan konsep geometri segitiga.</figcaption>
+        </figure>
+
+        <div class="formula-inline">
+          <p><strong>Contoh Perhitungan Luas Atap (Segitiga)</strong></p>
+          <p>Rumus luas segitiga:</p>
+          <p class="math">$$L = \frac{1}{2} \times a \times t$$</p>
+          <ul>
+            <li><strong>L</strong> = luas</li>
+            <li><strong>a</strong> = alas</li>
+            <li><strong>t</strong> = tinggi</li>
+          </ul>
+          <p>
+            Misalnya, jika alas atap 250 cm dan tingginya 25 cm, maka:
+          </p>
+          <p class="math">$$L = \frac{1}{2} \times 250 \times 25 = 3125 \text{ cm}^2$$</p>
+        </div>
+
+        <h3>Persegi</h3>
+        <p class="concept-source"><strong>Ditemukan pada:</strong> pola hiasan dinding rumah adat Pinrang.</p>
+
+        <figure>
+          <img src="assets/images/04.jpg" alt="Konsep persegi pada Rumah Adat Pinrang" />
+          <figcaption>Visualisasi dinding Rumah Adat Pinrang yang menerapkan konsep geometri persegi.</figcaption>
+        </figure>
+
+        <div class="formula-inline">
+          <p><strong>Contoh Perhitungan Luas Hiasan Dinding (Persegi)</strong></p>
+          <p>Rumus luas persegi:</p>
+          <p class="math">$$L = s \times s$$</p>
+          <ul>
+            <li><strong>L</strong> = luas</li>
+            <li><strong>s</strong> = sisi</li>
+          </ul>
+          <p>
+            Misalnya, jika setiap sisi hiasan dinding berukuran 50 cm, maka:
+          </p>
+          <p class="math">$$L = 50 \times 50 = 2500 \text{ cm}^2$$</p>
+        </div>
+
+        <h3>Ketupat</h3>
+        <p class="concept-source"><strong>Ditemukan pada:</strong> hiasan atap atau ornamen dekoratif rumah adat Pinrang.</p>
+
+        <figure>
+          <img src="assets/images/05.jpg" alt="Konsep ketupat pada Rumah Adat Pinrang" />
+          <figcaption>Visualisasi hiasan Rumah Adat Pinrang yang menerapkan bentuk ketupat.</figcaption>
+        </figure>
+
+        <div class="formula-inline">
+          <p><strong>Contoh Perhitungan Luas Hiasan Atap (Ketupat)</strong></p>
+          <p>Rumus luas belah ketupat:</p>
+          <p class="math">$$L = \frac{1}{2} \times d_1 \times d_2$$</p>
+          <ul>
+            <li><strong>L</strong> = luas</li>
+            <li><strong>d_1</strong> = diagonal 1</li>
+            <li><strong>d_2</strong> = diagonal 2</li>
+          </ul>
+          <p>
+            Misalnya, jika diagonal hiasan atap masing-masing 130 cm dan 90 cm, maka:
+          </p>
+          <p class="math">$$L = \frac{1}{2} \times 130 \times 90 = 5850 \text{ cm}^2$$</p>
+        </div>
+
+        <h3>2.B Konsep 2: Simetri dan Keseimbangan</h3>
+        <p>
+          Pada rumah adat di Kabupaten Pinrang, simetri dan keseimbangan terlihat pada susunan jendela yang teratur dan berpasangan di sisi kiri dan kanan bangunan. Ukuran dan bentuk jendela yang sama mencerminkan simetri lipat sehingga kedua sisi tampak seimbang. Hal ini tidak hanya memperindah tampilan, tetapi juga membantu pencahayaan dan sirkulasi udara yang merata di dalam rumah.
+        </p>
+
+        <figure>
+          <img src="assets/images/06.jpg" alt="Simetri pada jendela Rumah Adat Pinrang" />
+          <figcaption>Susunan jendela Rumah Adat Pinrang yang menunjukkan prinsip simetri dan keseimbangan.</figcaption>
+        </figure>
+
+        <h3>2.C Konsep 3: Bangun Ruang (3D)</h3>
+        <p>
+          Pada rumah adat di Kabupaten Pinrang, konsep geometri ruang terlihat pada bentuk atap yang menyerupai prisma segitiga dan pada tiang penyangga yang berbentuk balok. Atap berbentuk prisma segitiga memberikan kekuatan struktur sekaligus membantu aliran air hujan, sedangkan tiang berbentuk balok berfungsi sebagai penopang utama bangunan yang kokoh dan stabil. Penerapan bentuk-bentuk geometri ruang ini menunjukkan bahwa arsitektur rumah adat tidak hanya mempertimbangkan fungsi, tetapi juga mengandung konsep matematika dalam perancangannya.
+        </p>
+
+        <h3>Prisma Segitiga</h3>
+        <p class="concept-source"><strong>Ditemukan pada:</strong> atap depan rumah adat Pinrang.</p>
+
+        <figure>
+          <img src="assets/images/07.jpg" alt="Prisma segitiga pada atap Rumah Adat Pinrang" />
+          <figcaption>Atap depan rumah adat Pinrang yang dapat direpresentasikan sebagai prisma segitiga.</figcaption>
+        </figure>
+
+        <div class="formula-inline">
+          <p><strong>Contoh Penghitungan Volume Ruang (Prisma Segitiga)</strong></p>
+          <p>Rumus volume prisma segitiga:</p>
+          <p class="math">$$V = \left(\frac{1}{2} \times a \times t\right) \times p$$</p>
+          <ul>
+            <li><strong>V</strong> = volume</li>
+            <li><strong>a</strong> = alas segitiga</li>
+            <li><strong>t</strong> = tinggi segitiga</li>
+            <li><strong>p</strong> = panjang prisma</li>
+          </ul>
+          <p>
+            Misalnya, jika suatu atap memiliki alas segitiga 90 cm, tinggi 50 cm, dan panjang 250 cm, maka:
+          </p>
+          <p class="math">$$V = \left(\frac{1}{2} \times 90 \times 50\right) \times 250$$</p>
+          <p class="math">$$V = 2250 \times 250 = 562500 \text{ cm}^3$$</p>
+        </div>
+
+        <h3>Balok</h3>
+        <p class="concept-source"><strong>Ditemukan pada:</strong> tiang-tiang penyangga rumah adat Pinrang.</p>
+
+        <figure>
+          <img src="assets/images/08.jpg" alt="Balok pada tiang penyangga Rumah Adat Pinrang" />
+          <figcaption>Tiang-tiang penyangga rumah adat Pinrang yang membentuk konsep balok.</figcaption>
+        </figure>
+
+        <div class="formula-inline">
+          <p><strong>Contoh Penghitungan Volume Ruang (Balok)</strong></p>
+          <p>Rumus volume balok:</p>
+          <p class="math">$$V = p \times l \times t$$</p>
+          <ul>
+            <li><strong>V</strong> = volume</li>
+            <li><strong>p</strong> = panjang</li>
+            <li><strong>l</strong> = lebar</li>
+            <li><strong>t</strong> = tinggi</li>
+          </ul>
+          <p>
+            Misalnya, jika sebuah tiang atau ruang inti memiliki panjang 50 cm, lebar 50 cm, dan tinggi 125 cm, maka:
+          </p>
+          <p class="math">$$V = 50 \times 50 \times 125 = 312500 \text{ cm}^3$$</p>
+        </div>
+
+        <h3>2.D Konsep 4: Pola, Pengulangan, dan Deret</h3>
+        <p>
+          Pada rumah adat di Kabupaten Pinrang, konsep pola, pengulangan, dan deret dapat terlihat pada tangga dan pagar teras yang disusun secara berulang dan teratur. Anak tangga memiliki ukuran dan jarak yang sama sehingga membentuk pola berulang yang menunjukkan konsep deret yang konsisten, sementara pagar teras menampilkan susunan bentuk yang berulang secara ritmis sehingga menciptakan kesan harmonis dan rapi. Pola dan pengulangan ini tidak hanya memperkuat nilai estetika, tetapi juga menunjukkan keteraturan dan prinsip matematika sederhana dalam arsitektur tradisional.
+        </p>
+
+        <figure>
+          <img src="assets/images/09.jpg" alt="Pola berulang pada tangga Rumah Adat Pinrang" />
+          <figcaption>Pola berulang (deret) yang terlihat pada tangga Rumah Adat Pinrang.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/10.jpg" alt="Pola berulang pada pagar teras Rumah Adat Pinrang" />
+          <figcaption>Pola berulang (deret) yang terlihat pada pagar teras Rumah Adat Pinrang.</figcaption>
+        </figure>
+
+        <h2>3. Kesimpulan</h2>
+        <p>
+          Sebagai kesimpulan, rumah adat di Kabupaten Pinrang yaitu <strong>Saoraja Sawitto</strong> tidak hanya memiliki nilai historis dan budaya sebagai peninggalan masyarakat Bugis, tetapi juga mencerminkan kearifan lokal dalam bidang arsitektur. Dari segi bentuk dan struktur, rumah adat ini mengandung berbagai konsep matematika yang dapat diamati secara nyata, seperti geometri bangun datar pada atap dan hiasan bangunan, geometri ruang pada atap dan tiang, serta konsep simetri dan keseimbangan pada susunan jendela.
+        </p>
+        <p>
+          Selain itu, pola, pengulangan, dan deret juga terlihat pada bagian tangga dan pagar teras yang tersusun secara teratur. Dengan demikian, rumah adat Pinrang tidak hanya berfungsi sebagai tempat tinggal dan simbol budaya, tetapi juga dapat dimanfaatkan sebagai sumber pembelajaran kontekstual dalam matematika, khususnya untuk membantu siswa memahami konsep secara lebih konkret dan bermakna.
+        </p>
+
+        <h2>4. Daftar Pustaka</h2>
+        <ul class="reference-list">
+          <li>Al Islami, A. I., Ahmadin, A., &amp; Najamuddin, N. (2024). <em>Rumah Adat Saoraja Sawitto sebagai Sumber Pembelajaran Sejarah bagi Peserta Didik SMA Negeri 11 Pinrang, Sulawesi Selatan</em>. Innovative: Journal of Social Science Research, 4(1), 8454–8466.</li>
+          <li>Irawati, I. (2022). <em>Studi atas pelestarian rumah adat Saoraja Kecamatan Sawitto Kabupaten Pinrang</em>. Doctoral dissertation, IAIN Parepare.</li>
+          <li>Selpiana, S. (2024). <em>Eksplorasi Konsep Geometri pada Rumah Adat Bugis Saoraja di Kabupaten Pinrang</em>. Doctoral dissertation, IAIN Parepare.</li>
+          <li>Budianti, A. N., Pawelloi, A. I., &amp; Wafiah, A. (2025). <em>Aplikasi Virtual Tour Rumah Adat Saoraja Kabupaten Pinrang</em>. KOMPUTEK, 9(2), 1–10.</li>
+        </ul>
+
+      </div>
+    </section>
+
+    <div class="max-w-5xl mx-auto mt-8 flex justify-center">
+      <a href="index.html"
+         class="pressable inline-flex items-center justify-center rounded-xl bg-amber-700 px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-xl shadow-amber-900/20 transition duration-300 hover:bg-amber-800 hover:-translate-y-0.5">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="mt-20 bg-zinc-900 text-zinc-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm">
+      <p>© 2025 · Aspek Matematika Rumah Adat Pinrang</p>
+
+      <p>
+        <a 
+          href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/" 
+          target="_blank"
+          class="text-amber-400 hover:text-amber-300 underline underline-offset-4 transition"
+        >
+          Benteng Somba Opu
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <div id="pageOverlay" class="page-overlay"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const body = document.body;
+      const overlay = document.getElementById("pageOverlay");
+
+      const menuBtn = document.getElementById("menuBtn");
+      const menuIcon = document.getElementById("menuIcon");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuBackdrop = document.getElementById("menuBackdrop");
+
+      if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
+        menuBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          mobileMenu.classList.toggle("open");
+          menuBackdrop.classList.toggle("open");
+          body.classList.toggle("menu-open");
+
+          menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
+        });
+
+        menuBackdrop.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          menuBackdrop.classList.remove("open");
+          body.classList.remove("menu-open");
+          menuIcon.textContent = "☰";
+        });
+      }
+
+      const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
+
+      links.forEach(link => {
+        link.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+
+          if (!href || href.startsWith("javascript:")) return;
+
+          e.preventDefault();
+
+          body.classList.add("is-leaving");
+          if (overlay) overlay.classList.add("is-active");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 420);
+        });
+      });
+
+      window.addEventListener("pageshow", () => {
+        body.classList.remove("is-leaving");
+        body.classList.remove("menu-open");
+        if (overlay) overlay.classList.remove("is-active");
+      });
+    });
+  </script>
+
+</body>
+</html>
